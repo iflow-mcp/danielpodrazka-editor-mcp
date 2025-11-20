@@ -14,8 +14,13 @@ import inspect
 import functools
 from typing import Optional, Dict, Any, Union, Literal
 import argparse
-import black
-from black.report import NothingChanged
+try:
+    import black
+    from black.report import NothingChanged
+    BLACK_AVAILABLE = True
+except ImportError:
+    BLACK_AVAILABLE = False
+    NothingChanged = Exception  # Fallback for when black is not available
 from fastmcp import FastMCP
 import duckdb
 

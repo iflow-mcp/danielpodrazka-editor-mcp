@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "text-editor"
+name = "iflow-mcp_text-editor"
 version = "0.1.0"
 description = "A Python-based text editor server built with FastMCP"
 readme = "README.md"
@@ -29,6 +29,9 @@ dev = [
     "pytest-asyncio",
     "pytest-cov",
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/text_editor"]
 
 [project.scripts]
 text-editor = "text_editor.server:main"
